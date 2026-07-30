@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "latencyMs": 3250.7,
+  "database": "sie_12125",
+  "db_user": "sienge_admin",
+  "version": "PostgreSQL 15.17 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "server_time": "2026-07-30T18:04:11.315768+00:00",
+  "server_address": "172.19.0.2/32"
+}

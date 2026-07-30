@@ -1,0 +1,19 @@
+HOTFIX — CONSULTA REAL OTIMIZADA
+
+1. Pare o servidor com Ctrl+C.
+2. Copie o conteúdo desta pasta para a raiz do projeto e confirme a substituição.
+3. Não apague o arquivo .env.
+4. Execute no PowerShell:
+
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+   .\aplicar_otimizacao_windows.ps1
+
+A correção:
+- troca config/source.sql por uma consulta mais leve;
+- mantém dados reais de clientes, obras, unidades, contratos e parcelas;
+- remove a agregação completa de baixas da carga principal;
+- aumenta o statement_timeout para 10 minutos somente na configuração local;
+- limita a leitura a 50 mil linhas (a base inventariada possui cerca de 26 mil parcelas);
+- não inclui nem altera usuário ou senha do banco.
+
+Se ainda houver erro, envie runtime\consulta_real_erro.txt.

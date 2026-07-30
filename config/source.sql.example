@@ -1,0 +1,35 @@
+-- Use este arquivo somente quando a descoberta automática não localizar uma
+-- view/tabela consolidada. Renomeie para source.sql.
+-- A consulta deve retornar, sempre que existirem, os aliases abaixo.
+-- Não inclua ponto e vírgula ao final.
+SELECT
+    NULL::text       AS source_id,
+    NULL::text       AS client_id,
+    NULL::text       AS client,
+    NULL::text       AS cpf_cnpj,
+    NULL::text       AS phone,
+    NULL::text       AS email,
+    NULL::text       AS work,
+    NULL::text       AS enterprise,
+    NULL::text       AS block,
+    NULL::text       AS unit,
+    NULL::text       AS contract,
+    NULL::date       AS sale_date,
+    NULL::text       AS installment,
+    NULL::text       AS installment_type,
+    NULL::date       AS issue_date,
+    NULL::date       AS due_date,
+    NULL::numeric    AS original_value,
+    NULL::numeric    AS interest,
+    NULL::numeric    AS fine,
+    NULL::numeric    AS correction,
+    NULL::numeric    AS updated_value,
+    NULL::numeric    AS received_value,
+    NULL::numeric    AS balance,
+    NULL::text       AS financial_status,
+    NULL::text       AS collection_status,
+    NULL::text       AS owner,
+    NULL::date       AS last_action,
+    NULL::date       AS next_action,
+    NULL::text       AS notes
+WHERE FALSE

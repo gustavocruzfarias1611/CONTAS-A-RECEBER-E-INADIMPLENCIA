@@ -1,0 +1,69 @@
+{
+  "source": "config\\source.sql",
+  "recordsRead": 26826,
+  "recordsReturned": 26826,
+  "registeredClientCount": 333,
+  "clientsWithFinancialMovement": 280,
+  "contractsOrTitles": 390,
+  "worksCount": 7,
+  "enterpriseCount": 7,
+  "overdueInstallments": 177,
+  "works": [
+    "Não informado",
+    "Obra 13 - TERRENISTA",
+    "Obra 50 - EMPREENDIMENTO RESIDENCIAL SIENA - VENDAS",
+    "Obra 51 - EMPREENDIMENTO RESIDENCIAL DI NAPOLI I - VENDAS",
+    "Obra 52 - EMPREENDIMENTO RESIDENCIAL DI NAPOLI II - VENDAS",
+    "Obra 53 - EMPREENDIMENTO RESIDENCIAL RAVENA I - VENDAS",
+    "Obra 54 - EMPREENDIMENTO RESIDENCIAL RAVENA II - VENDAS"
+  ],
+  "skipped": {
+    "withoutDueDate": 0,
+    "cancelledOrReplaced": 0,
+    "withoutClient": 0,
+    "duplicates": 0
+  },
+  "discovery": {
+    "source": {
+      "schema": "config",
+      "table": "source.sql",
+      "kind": "CUSTOM SQL"
+    },
+    "confidence": 100,
+    "score": 100,
+    "mappedFields": [
+      "balance",
+      "block",
+      "client",
+      "client_id",
+      "collection_status",
+      "contract",
+      "correction",
+      "cpf_cnpj",
+      "due_date",
+      "email",
+      "enterprise",
+      "financial_status",
+      "fine",
+      "installment",
+      "installment_type",
+      "interest",
+      "issue_date",
+      "last_action",
+      "next_action",
+      "notes",
+      "original_value",
+      "owner",
+      "phone",
+      "received_value",
+      "sale_date",
+      "source_id",
+      "unit",
+      "updated_value",
+      "work"
+    ],
+    "joins": [],
+    "tableCount": null,
+    "foreignKeyCount": null
+  }
+}

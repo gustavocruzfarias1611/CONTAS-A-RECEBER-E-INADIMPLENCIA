@@ -1,0 +1,8 @@
+{
+  "database": "sie_12125",
+  "db_user": "sienge_admin",
+  "version": "PostgreSQL 15.17 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "server_time": "2026-07-30 18:11:52.961431+00:00",
+  "server_address": "172.19.0.2/32",
+  "server_port": 5432
+}

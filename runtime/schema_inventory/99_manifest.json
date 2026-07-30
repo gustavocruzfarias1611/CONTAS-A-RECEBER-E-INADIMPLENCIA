@@ -1,0 +1,22 @@
+{
+  "containsCustomerRows": false,
+  "containsFinancialValues": false,
+  "containsPasswords": false,
+  "files": [
+    "00_database_identity.json",
+    "01_schemas.csv",
+    "02_tables_views.csv",
+    "03_columns.csv",
+    "04_foreign_keys.csv",
+    "05_candidate_tables.csv",
+    "06_candidate_relationships.csv",
+    "07_candidate_summary.txt"
+  ],
+  "counts": {
+    "schemas": 2,
+    "tablesViews": 2169,
+    "columns": 19856,
+    "foreignKeys": 6305,
+    "candidates": 2169
+  }
+}

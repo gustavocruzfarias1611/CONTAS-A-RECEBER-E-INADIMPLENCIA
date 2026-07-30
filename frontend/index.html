@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard gerencial de clientes, contas a receber e inadimplência do Sienge." />
+  <title>Dashboard Financeiro Sienge</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <strong>Gestão Financeira</strong>
+          <span>Inteligência Sienge</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-tab="overview"><span>◫</span> Visão geral</button>
+        <button class="nav-item" data-tab="clients"><span>◎</span> Clientes e obras</button>
+        <button class="nav-item" data-tab="delinquency"><span>◒</span> Inadimplência</button>
+        <button class="nav-item" data-tab="installments"><span>≣</span> Parcelas vencidas</button>
+        <button class="nav-item" data-tab="alerts"><span>!</span> Alertas de cobrança <b id="alertBadge">0</b></button>
+        <button class="nav-item" data-tab="quality"><span>✓</span> Qualidade dos dados</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="data-status">
+          <span class="status-dot"></span>
+          <div><strong id="baseStatus">Conectando ao Sienge</strong><small id="lastUpdate">Aguardando banco de dados</small></div>
+        </div>
+        <button class="ghost-button full" id="openHelp">Guia de integração</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button class="icon-button mobile-only" id="menuButton" aria-label="Abrir menu">☰</button>
+          <div>
+            <p class="eyebrow">CONTAS A RECEBER E INADIMPLÊNCIA</p>
+            <h1 id="pageTitle">Visão geral da carteira</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="resetFilters">Limpar filtros</button>
+          <button class="ghost-button" id="refreshDatabase">Atualizar banco</button>
+          <button class="primary-button" id="exportCsv">Exportar visão</button>
+        </div>
+      </header>
+
+      <section class="filters-panel" aria-label="Filtros do relatório">
+        <div class="filter-grid">
+          <label class="filter-field wide">
+            <span>Pesquisar</span>
+            <div class="input-with-icon"><i>⌕</i><input id="searchFilter" type="search" placeholder="Cliente, CPF/CNPJ, contrato ou unidade" /></div>
+          </label>
+          <label class="filter-field">
+            <span>Obra</span>
+            <select id="workFilter"><option value="">Todas as obras</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Faixa de atraso</span>
+            <select id="agingFilter"><option value="">Todas as faixas</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Responsável</span>
+            <select id="ownerFilter"><option value="">Todos</option></select>
+          </label>
+          <label class="filter-field">
+            <span>Situação</span>
+            <select id="statusFilter">
+              <option value="">Todas</option>
+              <option value="Adimplente">Adimplente</option>
+              <option value="Inadimplente">Inadimplente</option>
+              <option value="A vencer">A vencer</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filter-summary"><span id="recordCount">0 registros</span><span id="filterMessage">Sem filtros aplicados</span></div>
+      </section>
+
+      <div id="connectionBanner" class="connection-banner loading"><strong>Conectando ao backup do Sienge...</strong><span>O dashboard está localizando automaticamente clientes, contratos e parcelas.</span></div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- VISÃO GERAL -->
+      <section class="tab-content active" id="overview">
+        <div class="section-heading">
+          <div><p class="eyebrow">RESUMO EXECUTIVO</p><h2>Saúde da carteira</h2></div>
+          <div class="reference-date">Data de referência: <strong id="referenceDate"></strong></div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-grid two-one">
+          <article class="card chart-card span-2">
+            <div class="card-header"><div><h3>Evolução financeira</h3><p>Recebimentos e valores vencidos nos últimos 12 meses</p></div><span class="legend"><i class="green"></i>Recebido <i class="red"></i>Vencido</span></div>
+            <div id="evolutionChart" class="svg-chart"></div>
+          </article>
+          <article class="card chart-card">
+            <div class="card-header"><div><h3>Composição da carteira</h3><p>Distribuição financeira atual</p></div></div>
+            <div id="portfolioDonut" class="donut-wrap"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid three">
+          <article class="card chart-card"><div class="card-header"><div><h3>Inadimplência por obra</h3><p>Saldo vencido por empreendimento</p></div></div><div id="workChart"></div></article>
+          <article class="card chart-card"><div class="card-header"><div><h3>Faixas de atraso</h3><p>Exposição por aging</p></div></div><div id="agingChart"></div></article>
+          <article class="card chart-card"><div class="card-header"><div><h3>Clientes prioritários</h3><p>Maiores saldos vencidos</p></div></div><div id="topClients"></div></article>
+        </div>
+
+        <div class="dashboard-grid two">
+          <article class="card insight-card">
+            <div class="card-header"><div><h3>Análise automática</h3><p>Principais sinais identificados na carteira</p></div><span class="ai-badge">IA</span></div>
+            <div id="insightsList" class="insight-list"></div>
+          </article>
+          <article class="card">
+            <div class="card-header"><div><h3>Agenda de cobrança</h3><p>Próximas ações registradas</p></div><button class="text-button" data-go="alerts">Ver alertas</button></div>
+            <div id="agendaList" class="timeline"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section class="tab-content" id="clients">
+        <div class="section-heading"><div><p class="eyebrow">CARTEIRA COMPLETA</p><h2>Clientes, obras e unidades</h2></div><div class="table-actions"><button class="ghost-button" id="toggleColumns">Selecionar colunas</button></div></div>
+        <article class="card table-card">
+          <div class="table-summary" id="clientSummary"></div>
+          <div class="table-scroll"><table id="clientsTable"><thead></thead><tbody></tbody></table></div>
+          <div class="pagination" id="clientsPagination"></div>
+        </article>
+      </section>
+
+      <!-- INADIMPLÊNCIA -->
+      <section class="tab-content" id="delinquency">
+        <div class="section-heading"><div><p class="eyebrow">GESTÃO DE RISCO</p><h2>Inadimplência por cliente</h2></div></div>
+        <div class="risk-summary" id="riskSummary"></div>
+        <div class="dashboard-grid two">
+          <article class="card"><div class="card-header"><div><h3>Matriz de risco</h3><p>Valor vencido × tempo de atraso</p></div></div><div id="riskMatrix" class="risk-matrix"></div></article>
+          <article class="card"><div class="card-header"><div><h3>Ranking de criticidade</h3><p>Prioridade calculada por risco</p></div></div><div id="riskRanking" class="ranking-list"></div></article>
+        </div>
+        <article class="card table-card margin-top">
+          <div class="table-scroll"><table id="delinquencyTable"><thead></thead><tbody></tbody></table></div>
+          <div class="pagination" id="delinquencyPagination"></div>
+        </article>
+      </section>
+
+      <!-- PARCELAS -->
+      <section class="tab-content" id="installments">
+        <div class="section-heading"><div><p class="eyebrow">DETALHAMENTO FINANCEIRO</p><h2>Parcelas vencidas</h2></div><button class="ghost-button" id="exportInstallments">Exportar parcelas</button></div>
+        <div class="mini-kpis" id="installmentKpis"></div>
+        <article class="card table-card">
+          <div class="table-scroll"><table id="installmentsTable"><thead></thead><tbody></tbody></table></div>
+          <div class="pagination" id="installmentsPagination"></div>
+        </article>
+      </section>
+
+      <!-- ALERTAS -->
+      <section class="tab-content" id="alerts">
+        <div class="section-heading"><div><p class="eyebrow">RÉGUA DE COBRANÇA</p><h2>Alertas e priorização</h2></div><button class="primary-button" id="markAllReviewed">Marcar como revisados</button></div>
+        <div class="alert-tabs" id="alertTabs"></div>
+        <div class="alert-board" id="alertBoard"></div>
+      </section>
+
+      <!-- QUALIDADE -->
+      <section class="tab-content" id="quality">
+        <div class="section-heading"><div><p class="eyebrow">CONFIABILIDADE</p><h2>Qualidade e validação dos dados</h2></div><button class="ghost-button" id="runValidation">Executar validação</button></div>
+        <div class="quality-score card" id="qualityScore"></div>
+        <div class="dashboard-grid two margin-top">
+          <article class="card"><div class="card-header"><div><h3>Inconsistências encontradas</h3><p>Itens que exigem saneamento cadastral</p></div></div><div id="issuesList" class="issues-list"></div></article>
+          <article class="card"><div class="card-header"><div><h3>Completude por campo</h3><p>Percentual de registros preenchidos</p></div></div><div id="completenessChart"></div></article>
+        </div>
+        <article class="card table-card margin-top"><div class="table-scroll"><table id="qualityTable"><thead></thead><tbody></tbody></table></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-header"><div><p class="eyebrow">GUIA DE INTEGRAÇÃO</p><h2 id="helpTitle">Como carregar dados do Sienge</h2></div><button class="icon-button" id="closeHelp" aria-label="Fechar">×</button></div>
+      <div class="modal-body">
+        <p>Esta versão exibe exclusivamente dados lidos do PostgreSQL configurado no arquivo <strong>.env</strong>. Não existe fallback para base demonstrativa, armazenamento local ou CSV.</p>
+        <div class="code-block">Navegador → API somente leitura → PostgreSQL do backup Sienge</div>
+        <div class="modal-grid">
+          <div><h3>Dados reais obrigatórios</h3><ul><li>Clientes, obras, contratos e parcelas precisam vir da API.</li><li>Se o mapeamento não for confiável, o dashboard fica vazio.</li><li>O diagnóstico mostra a tabela, as colunas e os relacionamentos escolhidos.</li><li>Uma consulta SQL customizada pode ser configurada para o backup específico.</li></ul></div>
+          <div><h3>Segurança</h3><ul><li>A sessão do banco é configurada como somente leitura.</li><li>As credenciais não ficam no HTML ou JavaScript.</li><li>Há limite de registros, timeout e cache configuráveis.</li><li>Recomenda-se um usuário PostgreSQL exclusivo de leitura.</li></ul></div>
+        </div>
+        <div class="modal-actions"><button class="ghost-button" id="openSchemaReport">Abrir diagnóstico do banco</button><button class="primary-button" id="retryDatabase">Tentar carregar novamente</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
